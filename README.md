@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/Engine-RE__Kenshi%20Native%20C%2B%2B-3a6b8c?style=for-the-badge" alt="RE_Kenshi Native C++" />
   <img src="https://img.shields.io/badge/Vehicles-16%20Ground%2C%20Artillery%20%26%20Air-5b7a44?style=for-the-badge" alt="16 Vehicles" />
   <img src="https://img.shields.io/badge/Faction%20Skins-54%20Custom%202K%20Liveries-b85a38?style=for-the-badge" alt="54 Custom 2K Liveries" />
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673"><img src="https://img.shields.io/badge/Steam%20Workshop-Live-1b2838?style=for-the-badge&logo=steam" alt="Steam Workshop" /></a>
   <img src="https://img.shields.io/badge/License-GPLv3-444444?style=for-the-badge" alt="GPLv3" />
 </p>
 
@@ -16,13 +17,13 @@
 
 Not static scenery, not reskinned pack animals — **Kenshi Military Vehicles (KMV)** extends the Kenshi engine via a custom native C++ **RE_Kenshi** plugin (`KMV_Vehicles.dll`), introducing real vehicle kinematics, multi-seat crew boarding with weather protection, 3D helicopter flight dynamics, 360° independent turrets, ballistic trajectories, spatial 3D sound, city obstacle avoidance, direct WASD driving, and an in-game `F8` tuning menu.
 
-> ### Download Packages ([Latest Release v1.0.0](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/latest))
-> | Release Archive | Contents | Extracted Size |
-> | :--- | :--- | :---: |
-> | **[`KMV_Core_Engine.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/KMV_Core_Engine.zip)** | **`KMV Core` (Required Engine)** — Native C++ `KMV_Vehicles.dll`, `RE_Kenshi.json`, `KMV_Vehicles.ini`, spatial 3D audio, particles & `F8` UI | ~8 MiB |
-> | **[`Military_Vehicles_Player_Pack.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Military_Vehicles_Player_Pack.zip)** | **`Military Vehicles`** — All 16 drivable vehicles, 2K textures, keys, ammo, crafting bench, research & 6 Relic Brokers | ~219 MiB |
-> | **[`Military_Vehicles_NPC_Factions.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Military_Vehicles_NPC_Factions.zip)** | **`Military Vehicles - NPC Factions`** — 45 mechanized NPC squads (14 factions), 11 dynamic ruin caches & 54 custom 2K skins (7 themes) | ~288 MiB |
-> | **[`Workshop_Covers_and_Gallery.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Workshop_Covers_and_Gallery.zip)** | All `1920×1080` (`< 1 MB`) Steam Workshop covers, gallery screenshots & `WORKSHOP.md` | ~4 MiB |
+> ### Steam Workshop & Download Packages ([Latest Release v1.0.0](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/latest))
+> | Package | Steam Workshop | GitHub Release Archive | Contents | Size |
+> | :--- | :---: | :--- | :--- | :---: |
+> | **`KMV Core` *(Required)*** | [**Subscribe (#3856917363)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363) | [`KMV_Core_Engine.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/KMV_Core_Engine.zip) | Native C++ `KMV_Vehicles.dll`, `RE_Kenshi.json`, `KMV_Vehicles.ini`, 3D audio, particles & `F8` UI | ~8 MiB |
+> | **`Military Vehicles`** | [**Subscribe (#3856921673)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673) | [`Military_Vehicles_Player_Pack.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Military_Vehicles_Player_Pack.zip) | All 16 drivable vehicles, 2K textures, keys, ammo, crafting bench, research & 6 Relic Brokers | ~219 MiB |
+> | **`Military Vehicles - NPC Factions`** | [**Subscribe (#3856925390)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390) | [`Military_Vehicles_NPC_Factions.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Military_Vehicles_NPC_Factions.zip) | 45 mechanized NPC squads (14 factions), 11 dynamic ruin caches & 54 custom 2K skins (7 themes) | ~288 MiB |
+> | **Workshop Media Pack** | — | [`Workshop_Covers_and_Gallery.zip`](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/download/v1.0.0/Workshop_Covers_and_Gallery.zip) | All `1920×1080` (`< 1 MB`) Steam Workshop covers, gallery screenshots & `WORKSHOP.md` | ~4 MiB |
 
 ---
 
@@ -52,8 +53,8 @@ Before installing these packages, make sure you have:
 ## Quick Installation & Load Order
 
 1. Install **RE_Kenshi >= 0.3.5** and **Visual C++ 2010 SP1 (x64)** first.
-2. Download **`KMV_Core_Engine.zip`** (required) plus the desired content package(s) from [**Releases**](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/latest).
-3. Extract each ZIP **directly into `<Kenshi>/mods/`**, so the paths look like:
+2. **Steam Workshop (easiest):** Subscribe to [**KMV Core**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363), [**Military Vehicles**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673), and optionally [**Military Vehicles - NPC Factions**](https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390), then enable them in the Kenshi Launcher (`KMV_Vehicles.dll` auto-loads via `RE_Kenshi.json` — no manual DLL copying needed).
+3. **Or Manual GitHub Install:** Download **`KMV_Core_Engine.zip`** (required) plus the desired content package(s) from [**Releases**](https://github.com/Arturito-Romana/kenshi-military-vehicles/releases/latest) and extract each ZIP **directly into `<Kenshi>/mods/`**, so the paths look like:
    - `<Kenshi>/mods/KMV Core/KMV Core.mod` *(plus `KMV_Vehicles.dll` & `RE_Kenshi.json`)*
    - `<Kenshi>/mods/Military Vehicles/Military Vehicles.mod`
    - `<Kenshi>/mods/Military Vehicles - NPC Factions/Military Vehicles - NPC Factions.mod`

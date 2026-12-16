@@ -1,48 +1,66 @@
 # Steam Workshop Publishing Guide — KMV Modular Series
 
-This document contains ready-to-paste **Steam BBCode** descriptions for all 4 Workshop items in the KMV modular suite, plus the release upload checklist.
+This document contains ready-to-paste **Steam BBCode** descriptions (trilingual **EN / RU / 简体中文**, verified strictly under Steam's 8,000-byte `k_cchPublishedDocumentDescriptionMax` cap) for the Workshop items in the KMV modular suite, plus the release upload checklist.
 
 ---
 
 ## 1. KMV Core (Required Engine — ~8.0 MB)
 
 ```bbcode
-[h1]KMV Core — Shared Engine Framework[/h1]
-[b]Required engine foundation for [i]Military Vehicles[/i], [i]Military Vehicles - NPC Factions[/i], and [i]KMV - Modern Armory[/i].[/b]
-
-This lightweight ~8.0 MB package contains the shared native plugin, sound library, particle systems, and in-game settings UI so you can install only the content packs you want (vehicles, infantry weapons, or both) without duplicating assets or engine hooks.
+[h1]⚠ REQUIRED / ВАЖНО / 重要提示[/h1]
+[b][EN][/b] Requires [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] ([url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]) & [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Without [b]RE_Kenshi[/b], [b]KMV_Vehicles.dll[/b] will NOT load and vehicles will not drive, fly, or shoot.
+[b][RU][/b] ОБЯЗАТЕЛЬНО установите [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] и [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Без [b]RE_Kenshi[/b] плагин [b]KMV_Vehicles.dll[/b] не запустится.
+[b][中文][/b] 必须安装 [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] 和 [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]！否则原生插件无法加载。
 
 [hr][/hr]
-[h2]⚡ Requirements[/h2]
+[h1]🇬🇧 ENGLISH — KMV Core (Required Engine)[/h1]
+[b]Native C++ engine powering the first true drivable military vehicles, artillery & 3D helicopters mod for Kenshi.[/b]
+Not reskinned animals — [b]KMV Core[/b] (~8 MB) provides the shared [b]RE_Kenshi[/b] engine, 3D audio, particles & [b]F8[/b] UI required by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673][b]Military Vehicles[/b][/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url] (zero world edits alone).
 [list]
-[*] [b]Kenshi 1.0.65+[/b] (Steam x64)
-[*] [b]RE_Kenshi >= 0.3.5[/b] ([url=https://www.nexusmods.com/kenshi/mods/847]Nexus Mods[/url] or GitHub)
-[*] [b]Microsoft Visual C++ 2010 SP1 Redistributable (x64)[/b]
+[*] [b]True Physics[/b]: Ackermann wheeled steering, tracked neutral pivot, terrain slopes, amphibious IFV swimming, city obstacle avoidance & NPC yield.
+[*] [b]3D Helicopter Flight[/b]: Takeoff, hover, banking, cruise, live altitude & landing.
+[*] [b]360° Turrets & Ballistics[/b]: Tank shells, 30 mm autocannons, ATGMs, Hydra-70, proximity SAMs, 24×122 mm MLRS & 96 m SRBM blasts.
+[*] [b]Direct WASD (V) & F8 Menu[/b]: Native [b]WASDCombatPlugin[/b] support; live hotkey rebind (12 keys), 15 toggles (Friendly Fire, Fuel, etc.), audio/altitude sliders & [b]Unstuck Vehicle[/b].
+[*] [b]Shared Assets[/b]: 27 particle effects, 18 3D sounds & automatic Workshop addon discovery.
 [/list]
+[b]Install & Load Order:[/b] Install [b]RE_Kenshi[/b] once, subscribe & enable mods in Kenshi Launcher — [b]KMV_Vehicles.dll[/b] auto-loads via [b]RE_Kenshi.json[/b] (no manual DLL copy). Load below overhauls, [b]ABOVE[/b] all [i]Military Vehicles[/i] packs.
 
 [hr][/hr]
-[h2]🛠 What's Inside[/h2]
+[h1]🇷🇺 РУССКИЙ — KMV Core (Обязательное ядро)[/h1]
+[b]Нативный C++ движок первого полноценного мода на управляемый военный транспорт, артиллерию и 3D-вертолёты для Kenshi.[/b]
+Не «животные со скином танка», а настоящий плагин для [b]RE_Kenshi[/b] (~8 МБ): физика, 3D-звуки, эффекты и меню [b]F8[/b]. Обязателен для [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673][b]Military Vehicles[/b][/url] и [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url].
 [list]
-[*] [b]Native RE_Kenshi C++ Hook Engine ([code]KMV_Vehicles.dll[/code])[/b]: Realistic wheeled Ackermann steering & multi-point turns, tracked neutral pivot, amphibious buoyancy & swimming, smart city obstacle bypass (with street-lamp filtering and oncoming NPC yield), and true 3D helicopter flight with hover/altitude control.
-[*] [b]Direct WASD Driving & Flight[/b]: Native integration with [b]WASDCombatPlugin[/b] (Direct Control [b]V[/b] steers vehicles and flies helicopters with [b]W/S/A/D[/b] + [b]Shift/K[/b], keeping WASD cameras and manual center-reticle aiming intact).
-[*] [b]In-Game [KMV] Settings & Hotkey Menu (F8)[/b]: Press [b]F8[/b] or click the [b][KMV][/b] HUD button anytime to rebind all 12 hotkeys (including Mouse3–5 with live WASDCombat conflict detection), flip 15 live mod toggles (including Friendly Fire — when disabled, vehicle weapons only damage enemies and direct attack targets), adjust master audio volume, tune helicopter cruise altitude, or recover stuck vehicles with [b]Unstuck Vehicle[/b] without editing [code].ini[/code] files. [i](Tip: back up [code]KMV_Vehicles.ini[/code] if you customize many values, as Steam Workshop updates reset mod folder files.)[/i]
-[*] [b]Shared Combat FX & Audio[/b]: 27 Ogre particle systems (tracers, muzzle blasts, ATGMs, proximity SAMs, MLRS salvos, 96 m SRBM explosions, rotor wash) and 18 spatial 3D [code].wav[/code] sound effects.
-[*] [b]Automatic Workshop Discovery[/b]: Automatically detects enabled local and Steam Workshop KMV content modules ([code]KMV_Profiles.ini[/code] and [code]KMV_Weapons.ini[/code]). Safely idles vehicle subsystems when only weapon packs are active.
-[*] [b]Zero World Edits[/b]: Does not add vehicles, weapons, or NPC squad changes by itself.
+[*] [b]Реальная физика[/b]: колёсное руление Аккермана, танковый разворот, наклон по рельефу, плавающие БМП, объезд препятствий в городах и уступание дороги NPC.
+[*] [b]3D-полёты вертолётов[/b]: взлёт, зависание, крен, высота и посадка.
+[*] [b]Башни 360° и баллистика[/b]: пушки, 30 мм автопушки, ПТУР, НАР, ЗРК, залпы РСЗО и ОТРК (взрыв 96 м).
+[*] [b]WASD (V) и меню F8[/b]: совместимость с [b]WASDCombatPlugin[/b]; настройка 12 клавиш, 15 тумблеров (огонь по своим, топливо и др.), звук, высота и [b]Unstuck Vehicle[/b].
+[*] [b]Общие ресурсы[/b]: 27 эффектов, 18 3D-звуков и автопоиск паков KMV.
 [/list]
+[b]Установка и порядок:[/b] Установите [b]RE_Kenshi[/b] один раз, подпишитесь и включите моды в лаунчере — [b]KMV_Vehicles.dll[/b] загрузится сам (копировать DLL не нужно). Ставьте ниже оверхолов, но [b]ВЫШЕ[/b] всех паков [i]Military Vehicles[/i].
 
 [hr][/hr]
-[h2]📜 Load Order[/h2]
-Place [b]KMV Core.mod[/b] above all KMV content mods ([i]Military Vehicles[/i], [i]NPC Factions[/i], [i]KMV - Modern Armory[/i]) and below vanilla files / major overhauls ([i]Genesis[/i], [i]Reactive World[/i]).
+[h1]🇨🇳 简体中文 — KMV Core（必需核心引擎）[/h1]
+[b]《剑士 (Kenshi)》首个真正可驾驶军用载具、重炮与 3D 飞行直升机模组的原生 C++ 引擎。[/b]
+绝非动物换皮！本核心包（约 8 MB）基于 [b]RE_Kenshi[/b]，为 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673][b]Military Vehicles[/b][/url] 与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url] 提供底层物理、音效、特效与菜单（单独启用不改世界）。
+[list]
+[*] [b]真实物理[/b]：轮式转向、履带原地转、地形贴合、两栖渡水、城镇避障与 NPC 避让。
+[*] [b]3D 直升机飞行[/b]：起降、悬停、倾斜转向与高度控制。
+[*] [b]360° 炮塔与弹道[/b]：主炮、机炮、反坦克导弹、火箭巢、防空导弹、火箭炮与 96 米弹道导弹。
+[*] [b]WASD (V) 与 F8 菜单[/b]：兼容 [b]WASDCombatPlugin[/b]；实时改键、15 项开关、音量/高度与 [b]Unstuck Vehicle[/b] 脱离卡死。
+[/list]
+[b]安装与顺序：[/b] 安装一次 [b]RE_Kenshi[/b] 并在启动器勾选模组即可自动加载 [b]KMV_Vehicles.dll[/b]（无需手动复制）。置于整合包之后，所有 [i]Military Vehicles[/i] 包[b]之上[/b]。
 
 [hr][/hr]
-[h2]⚖ License & Source Code[/h2]
-Released under the [b]GNU General Public License v3.0 (GPLv3)[/b] (see bundled [code]LICENSE[/code]).
-
-[hr][/hr]
-[h2]☕ Support Development[/h2]
-Enjoying the first true drivable military vehicles & helicopters mod for Kenshi? You can support ongoing updates, new vehicles, and C++ engine improvements on Boosty:
-[url=https://boosty.to/pedropistoletto/donate][b]>> Donate on Boosty (boosty.to/pedropistoletto/donate) <<[/b][/url]
+[h2]🔗 KMV Series & Links / Паки и ссылки / 系列与链接[/h2]
+[list]
+[*] [b]Content Packs:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673]Military Vehicles (16 Player Units)[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390]Military Vehicles - NPC Factions[/url]
+[*] [b]GitHub (Releases & Bug Reports):[/b] [url=https://github.com/Arturito-Romana/kenshi-military-vehicles]github.com/Arturito-Romana/kenshi-military-vehicles[/url]
+[*] [b]RE_Kenshi:[/b] [url=https://www.nexusmods.com/kenshi/mods/847]Nexus #847[/url] | [url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]
+[*] [b]Boosty (Support / Поддержать):[/b] [url=https://boosty.to/pedropistoletto/donate]boosty.to/pedropistoletto/donate[/url]
+[/list]
+[i][b]P.S. [EN]:[/b] First mod — please don't judge harshly! Hit a bug? Don't rush a bad review — message me here or on GitHub and I'll fix it.[/i]
+[i][b]P.S. [RU]:[/b] Не судите строго, первый мой мод! Если будут ошибки — не спешите оставлять плохой отзыв, напишите мне здесь или на GitHub, я всё исправлю.[/i]
+[i][b]P.S. [中文]:[/b] 这是我的第一个模组，请多包涵！遇 Bug 请别急着差评，留言或去 GitHub 告诉我，我会尽快修复。[/i]
 ```
 
 ---
@@ -50,69 +68,58 @@ Enjoying the first true drivable military vehicles & helicopters mod for Kenshi?
 ## 2. Military Vehicles (Player Vehicles — ~218 MB 2K Lite)
 
 ```bbcode
-[h1]Military Vehicles for Kenshi[/h1]
-[b]16 drivable military vehicles, helicopters, artillery, and armored warfare for Kenshi.[/b]
-
-[b]Requires: [i]KMV Core[/i][/b] (plus [b]RE_Kenshi >= 0.3.5[/b] and VC++ 2010 SP1 x64). Clean player-focused base mod with zero vanilla NPC squad or ruin conflicts.
+[h1]⚠ REQUIRED / ВАЖНО / 重要提示[/h1]
+[b][EN][/b] Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363][b]KMV Core[/b][/url] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] ([url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]) + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Install RE_Kenshi once & enable mods in Launcher — plugin auto-loads (no manual DLL copy).
+[b][RU][/b] Требует [b]KMV Core[/b] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Установите RE_Kenshi один раз и включите моды в лаунчере — плагин загрузится сам.
+[b][中文][/b] 需要 [b]KMV Core[/b] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]！安装 RE_Kenshi 并在启动器启用即可自动加载。
 
 [hr][/hr]
-[h2]🚗 The Fleet: 16 Playable Vehicles[/h2]
+[h1]🇬🇧 ENGLISH — Military Vehicles (16 Drivable Units)[/h1]
+[b]The first true drivable military vehicles, artillery & 3D helicopter mod for Kenshi![/b] Clean player base — zero vanilla NPC or ruin edits (safe with [i]Genesis, UWE, Reactive World[/i] & mid-save). Want NPC armored patrols & ruin relics? Add [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url]!
 [list]
-[*] [b]Military Jeep & Jeep MG[/b]: Fast 4x4 reconnaissance and patrol vehicles. The MG variant mounts a 12.7 mm heavy machine gun in an open roof ring mount (Armour 1).
-[*] [b]Military Troop & Cargo Trucks[/b]: Heavy 6x6 utility transports. The troop truck carries up to 20 personnel; the cargo truck provides a huge logistics hold (Armour 1).
-[*] [b]Military Tracked IFV & Wheeled IFV (8x8)[/b]: Infantry fighting vehicles armed with rapid-fire 30 mm autocannons, coaxial 7.62 mm MGs, and ATGMs. The Tracked IFV (Armour 3) is fully amphibious; the 8x8 Wheeled IFV (Armour 2) excels on roads.
-[*] [b]Military Light Tank[/b]: Narrow, agile tracked reconnaissance tank (Armour 2) with a short 105 mm cannon and coaxial MG — fits through streets that stop heavy MBTs.
-[*] [b]Military Classic Tank & Main Battle Tank[/b]: Heavy armored powerhouses. The Classic Tank (Armour 4) carries a rifled 105 mm gun; the modern MBT boasts composite Armour 5, high-velocity 125 mm cannon, coaxial MG, and commander 12.7 mm AA machine gun.
-[*] [b]Military Medical Carrier[/b]: Tracked armored ambulance on the IFV chassis (Armour 3) with 8 stretchers, 4 seats, and a 12.7 mm MG. Heals wounded occupants 12x faster (faster than a bed) and automatically consumes medical supplies from its stowage.
-[*] [b]Military Utility & Heavy Transport Helicopters[/b]: Nimble utility helicopter (10 seats total, twin 7.62 mm door MGs) and tandem-rotor heavy-lift chopper (18 seats, 30x22 cargo hold) for airlifting entire squads and cargo over mountains and rivers.
-[*] [b]Military Strike Helicopter[/b]: Heavy attack & spec-ops gunship (Armour 3) with twin 30 mm chain guns, dual 19-tube Hydra-70 rocket pods, and 4 ATGM launcher rails.
-[*] [b]Military Mobile SAM (8x8)[/b]: Short-range surface-to-air missile system (Armour 2) with surveillance radar, 4 proximity-fuzed SAM missiles targeting airborne helicopters, and 7.62 mm close-defense MG.
-[*] [b]Military MLRS (6x6)[/b]: Multiple launch rocket system carrying 24×122 mm rockets (2×12 area-saturation salvos at 60–350 m range).
-[*] [b]Military Ballistic Launcher (8x8)[/b]: Heavy transporter-erector-launcher firing tactical short-range ballistic missiles (100–500 m range) with friendly-fire confirmation and a devastating [b]96-meter[/b] multi-zone blast radius.
+[*] [b]Light & Transport:[/b] Jeep (4 seats), Jeep MG (12.7 mm), Troop Truck (20 seats), Cargo Truck (heavy hold).
+[*] [b]Armor & Medical:[/b] Amphibious Tracked IFV (30 mm+ATGM), 8x8 IFV, Light Tank (105 mm), Classic Tank (Armour 4), MBT (125 mm, Armour 5), Medical Carrier (8 stretchers, [b]12x heal[/b]).
+[*] [b]Artillery & SAM:[/b] 8x8 Mobile SAM (anti-air radar), MLRS (24×122 mm salvos), Ballistic Launcher (SRBM, [b]96 m blast[/b]).
+[*] [b]3D Aviation:[/b] Utility Heli (10 seats, door MGs), Tandem Heavy Heli (18 seats), Strike Heli (twin 30 mm + Hydra-70 + ATGMs).
 [/list]
+[b]How to Get & Play:[/b] Buy Keys & Ammo from [b]Relic Vehicle Brokers[/b] in 6 bars ([i]Black Desert City, World's End, Flats Lagoon, Black Scratch, Waystation, Spring[/i]) or craft at [b]Vehicle Assembly Bench[/b]. Right-click a [b]Vehicle Key[/b] outdoors to deploy.
+[b]Keys:[/b] [b]F8[/b] Menu/Unstuck | [b]G[/b] Board/Exit | [b]X[/b] Fire | [b]Z[/b] Heli Takeoff/Land | [b]V[/b] WASD Drive | [b]Shift/K[/b] Climb/Descend.
 
 [hr][/hr]
-[h2]🔧 Acquisition, Fuel & Repair[/h2]
+[h1]🇷🇺 РУССКИЙ — Military Vehicles (16 единиц техники)[/h1]
+[b]Первый полноценный мод на управляемый военный транспорт, артиллерию и 3D-вертолёты в Kenshi![/b] Чистый пакет для игрока без правок NPC и руин — совместим с [i]Genesis, UWE, Reactive World[/i], можно ставить на текущее сохранение. Хотите технику у NPC и реликты в руинах — ставьте [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url]!
 [list]
-[*] Purchase vehicle keys, schematics, and ammo from the [b]Relic Vehicle Broker[/b] in 6 neutral bars (Black Desert City, World's End, Flats Lagoon, Black Scratch, Waystation, Spring) or craft everything at the [b]Vehicle Assembly Bench[/b] after researching [i]Old Empire Vehicle Assembly[/i].
-[*] [b]Right-click[/b] a [b]Vehicle Key[/b] in inventory while standing outdoors on open ground to deploy the vehicle into your squad (cannot be used inside buildings).
-[*] Vehicles consume fuel from their built-in stowage, reload from finite ammo stacks, shield occupants from acid rain / gas / dust, and repair with Skeleton Repair Kits at 3x field repair speed ([code][Seats] RepairSpeed=3.0[/code]; kit charge cost per HP unchanged).
+[*] [b]Разведка и транспорт:[/b] Джип (4 места), Джип с 12.7 мм, Грузовик 6×6 (20 мест), Грузовой 6×6 (большой трюм).
+[*] [b]Броня и медицина:[/b] Плавающая БМП (30 мм+ПТУР), БМП 8×8, Лёгкий танк (105 мм), Классический танк (броня 4), ОБТ (125 мм, броня 5), Медтранспортёр (8 носилок, [b]лечение 12×[/b]).
+[*] [b]ПВО и артиллерия:[/b] ЗРК 8×8 (радар+ракеты), РСЗО (24×122 мм), ОТРК (баллистическая ракета, [b]взрыв 96 м[/b]).
+[*] [b]Авиация:[/b] Утилитарный вертолёт (10 мест), Тяжёлый транспортник (18 мест), Ударный вертолёт (30 мм+НАР+ПТУР).
 [/list]
+[b]Как получить и управлять:[/b] Покупайте ключи и боеприпасы у [b]Relic Vehicle Broker[/b] в барах 6 городов ([i]Чёрная Пустыня, Край Мира, Лагуна Флэтс, Блэк Скрэтч, Дорожная станция, Спринг[/i]) или крафтите на [b]Vehicle Assembly Bench[/b]. ПКМ по ключу на открытой земле — развернуть.
+[b]Клавиши:[/b] [b]F8[/b] Меню/Unstuck | [b]G[/b] Посадка/выход | [b]X[/b] Огонь | [b]Z[/b] Взлёт/посадка | [b]V[/b] WASD | [b]Shift/K[/b] Высота.
 
 [hr][/hr]
-[h2]🎮 Controls & Hotkeys[/h2]
-All controls, 15 live mod toggles (including Friendly Fire), audio volume, helicopter cruise altitude, and the [b]Unstuck Vehicle[/b] recovery tool can also be changed anytime via the in-game [b][KMV][/b] menu ([b]F8[/b] or the [b][KMV][/b] HUD button).
+[h1]🇨🇳 简体中文 — Military Vehicles（16 种可驾驶载具）[/h1]
+[b]《剑士 (Kenshi)》首个真正可驾驶军用载具、火炮与 3D 直升机模组！[/b] 纯净玩家基础包，零原版 NPC/遗迹改动（兼容 Genesis/UWE/Reactive World，支持中途安装）。搭配 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390][b]NPC Factions[/b][/url] 可解锁势力装甲与遗迹残骸！
 [list]
-[*] [b]F8[/b] (or HUD [b][KMV][/b]): Open in-game KMV Hotkey & Settings Menu ([code][Menu] Key=119[/code])
-[*] [b]G[/b]: Board / Dismount selected vehicles ([code][Seats] Key=71[/code])
-[*] [b]Right-click key[/b] (in inventory, outdoors): Deploy vehicle on open ground
-[*] [b]X[/b]: Manual fire / center-reticle fire ([code][Weapons] FireKey=88[/code])
-[*] [b]Z[/b]: Helicopter takeoff / landing toggle ([code][Helicopter] Key=90[/code])
-[*] [b]V[/b] / [b]Shift[/b] / [b]K[/b]: Direct WASD driving toggle & Helicopter Climb / Descend ([code][WASD][/code])
+[*] [b]轻型与运输：[/b] 吉普、12.7mm 机枪吉普、20 座运兵卡车、重型货运卡车。
+[*] [b]装甲与医疗：[/b] 两栖履带步战车、8×8 步战车、轻坦、经典坦克、现代主战坦克 (125mm/5级甲)、装甲医疗车（[b]12 倍治疗[/b]）。
+[*] [b]防空与炮兵：[/b] 8×8 防空导弹车、24 管火箭炮、弹道导弹车（[b]96 米爆破[/b]）。
+[*] [b]3D 直升机：[/b] 通用直升机 (10 座)、重型双旋翼 (18 座)、武装攻击直升机。
 [/list]
-
-[b]⚠ WASDCombatPlugin Note:[/b]
-WASDCombatPlugin defaults collide with KMV keys ([code]SelectControl=G[/code], [code]SpeedCycle=X[/code], [code]ManualAttack=Z[/code]). KMV automatically detects conflicts at startup and highlights them inside the [b]F8[/b] menu — simply rebind either mod.
-
-[hr][/hr]
-[h2]📜 Load Order[/h2]
-[olist]
-[*] Vanilla base files & major overhauls ([code]Genesis.mod[/code], [code]Reactive World.mod[/code])
-[*] [b]KMV Core.mod[/b] (Required)
-[*] [b]Military Vehicles.mod[/b]
-[*] [b]Military Vehicles - NPC Factions.mod[/b] (Optional)
-[*] [b]KMV - Modern Armory.mod[/b] (Optional)
-[*] Translation patches
-[/olist]
+[b]获取与操作：[/b] 在 6 城酒吧 [b]Relic Vehicle Broker[/b]（黑沙城、世界尽头、平沼湖、黑刮城、驿站、泉镇）购买钥匙，或研究并在 [b]Vehicle Assembly Bench[/b] 制造；室外右键钥匙部署。[b]F8[/b] 菜单 | [b]G[/b] 上下车 | [b]X[/b] 开火 | [b]Z[/b] 起降 | [b]V[/b] WASD | [b]Shift/K[/b] 升降。
+[b]Load Order / Порядок / 加载顺序:[/b] Vanilla/Overhauls → [b]KMV Core.mod[/b] → [b]Military Vehicles.mod[/b] → [i]NPC Factions.mod[/i]
 
 [hr][/hr]
-[h2]⚖ License & Source Code[/h2]
-Released under the [b]GNU General Public License v3.0 (GPLv3)[/b] (see bundled [code]LICENSE[/code]).
-
-[hr][/hr]
-[h2]☕ Support Development[/h2]
-Enjoying the first true drivable military vehicles & helicopters mod for Kenshi? You can support ongoing updates, new vehicles, and C++ engine improvements on Boosty:
-[url=https://boosty.to/pedropistoletto/donate][b]>> Donate on Boosty (boosty.to/pedropistoletto/donate) <<[/b][/url]
+[h2]🔗 KMV Series & Links / Паки и ссылки / 系列与链接[/h2]
+[list]
+[*] [b]KMV Packs:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363]KMV Core (Required)[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390]Military Vehicles - NPC Factions (Optional Addon)[/url]
+[*] [b]GitHub (Mirror, Docs & Bugs):[/b] [url=https://github.com/Arturito-Romana/kenshi-military-vehicles]github.com/Arturito-Romana/kenshi-military-vehicles[/url]
+[*] [b]RE_Kenshi:[/b] [url=https://www.nexusmods.com/kenshi/mods/847]Nexus #847[/url] | [url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]
+[*] [b]Boosty (Support / Поддержать):[/b] [url=https://boosty.to/pedropistoletto/donate]boosty.to/pedropistoletto/donate[/url]
+[/list]
+[i][b]P.S. [EN]:[/b] First mod — please don't judge harshly! If you hit bugs, don't rush a bad review; message me here or on GitHub and I'll fix it.[/i]
+[i][b]P.S. [RU]:[/b] Не судите строго, первый мой мод! Если будут ошибки — не спешите оставлять плохой отзыв, напишите мне здесь или на GitHub, я всё исправлю.[/i]
+[i][b]P.S. [中文]:[/b] 这是我的第一个模组，请多包涵！遇 Bug 请别急着差评，留言或去 GitHub 告诉我，我会尽快修复。[/i]
 ```
 
 ---
@@ -120,32 +127,55 @@ Enjoying the first true drivable military vehicles & helicopters mod for Kenshi?
 ## 3. Military Vehicles - NPC Factions (Optional World Addon — ~288 MB)
 
 ```bbcode
-[h1]Military Vehicles — NPC Factions & Ruin Relics[/h1]
-[b]Optional world expansion adding lore-balanced armored warfare, autonomous NPC helicopters, 54 2K faction/relic vehicle liveries (7 themes), and ancient ruin caches across Kenshi.[/b]
-
-[b]Requires: [i]KMV Core[/i] + [i]Military Vehicles[/i][/b] (independent of [i]KMV - Modern Armory[/i]).
+[h1]⚠ REQUIRED / ВАЖНО / 重要提示[/h1]
+[b][EN][/b] Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363][b]KMV Core[/b][/url] + [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673][b]Military Vehicles[/b][/url] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] ([url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]) + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Install RE_Kenshi once & enable mods in Launcher — plugin auto-loads.
+[b][RU][/b] Требует [b]KMV Core[/b] + [b]Military Vehicles[/b] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]! Установите RE_Kenshi и включите моды в лаунчере — плагин загрузится сам.
+[b][中文][/b] 需要 [b]KMV Core[/b] + [b]Military Vehicles[/b] + [url=https://www.nexusmods.com/kenshi/mods/847]RE_Kenshi (>= 0.3.5)[/url] + [url=https://www.microsoft.com/en-us/download/details.aspx?id=26999]VC++ 2010 SP1 (x64)[/url]！安装 RE_Kenshi 并在启动器启用即可自动加载。
 
 [hr][/hr]
-[h2]⚔ 45 Mechanized NPC Squads (14 Factions)[/h2]
+[h1]🇬🇧 ENGLISH — NPC Factions & Ruin Relics[/h1]
+[b]Optional world expansion: 45 mechanized NPC squads (14 factions), autonomous helicopters, 54 custom 2K skins (7 themes) & 11 salvageable ruin caches.[/b] Zero vanilla town edits — safe with [i]Genesis, UWE, Reactive World[/i] & mid-save (no import needed).
 [list]
-[*] [b]Commercial & Hunters[/b]: Traders Guild caravans, Slave Traders convoys, Cannibal Hunters, Mercenary Guild wanderers, and Tech Hunter ruin expeditions with cargo/troop trucks, MG jeeps, medical carriers, light/wheeled armor, and utility helicopter escorts.
-[*] [b]United Cities[/b]: Regional world-state patrols, noble hunters, and Elite Hunters fielding MG jeeps, IFVs, Classic Tanks, Mobile SAMs, and utility helicopters (capped below modern heavy MBTs).
-[*] [b]Raiders & Rebels[/b]: Reavers, Anti-Slavers, Rebel Swordsmen, Skeleton Bandits, Skin Bandits, Floodlands Skeletons, and Venge Thrall Masters with lore-appropriate light/medium armor.
-[*] [b]Endgame — Skeleton Legion (Ashlands & Sonorous Dark)[/b]: The [b]only[/b] NPC faction fielding modern composite [b]Main Battle Tanks[/b] and [b]Strike Helicopters[/b], supported by Mobile SAMs and Classic Tanks.
-[*] Holy Nation, Shek Kingdom, Hives, Nomads, Swampers, and starting bandit mobs remain vehicle-free for lore balance. MLRS & SRBM stay player/ruin-exclusive.
+[*] [b]Traders, Hunters & Mercs:[/b] Traders Guild, Slave Traders, Cannibal Hunters, Mercs & Tech Hunters (trucks, MG jeeps, medics, light armor & utility helis).
+[*] [b]United Cities:[/b] Patrols & Elite Hunters with IFVs, Classic Tanks, Mobile SAMs & utility helis (no modern MBTs).
+[*] [b]Raiders & Rebels:[/b] Reavers, Anti-Slavers, Rebel Swordsmen, Skeleton/Skin Bandits, Floodlands Skeletons & Venge Thrall Masters.
+[*] [b]Ashlands — Skeleton Legion:[/b] The [b]ONLY[/b] faction fielding heavy [b]MBTs[/b] & [b]Strike Helicopters[/b]! [i](Holy Nation, Shek, Hives, Nomads & Swampers stay vehicle-free; MLRS/SRBM stay player & ruin-only.)[/i]
+[*] [b]11 Ruin Relics & 54 2K Skins:[/b] Buy [i]Old Empire Vehicle Cache Map[/i] (map shops / Brokers), find 3-tier derelicts, repair with Skeleton Repair Kits ([b]>= 95%[/b]) & press [b]G[/b] to claim and restore factory paint! 7 themes: UC, Legion, Tech Hunters, Reavers, [b]Anti-Slavers (metallic steel)[/b], Rebels & rusted Relics.
 [/list]
 
 [hr][/hr]
-[h2]🏚 3-Tier Ruin Relics & 54 2K Faction Skins[/h2]
+[h1]🇷🇺 РУССКИЙ — NPC Factions & Ruin Relics[/h1]
+[b]Расширение мира: 45 механизированных отрядов (14 фракций), автономные вертолёты NPC, 54 2K-скина (7 тем) и 11 руин с реликтами.[/b] Ноль правок ванильных городов — совместимо с [i]Genesis, UWE, Reactive World[/i], работает без импорта сохранения.
 [list]
-[*] [b]11 Old Empire Ruin Sites & Cache Map[/b]: Buy the [i]Old Empire Vehicle Cache Map[/i] in map shops / from the Relic Broker and salvage dynamically spawned abandoned vehicles across 3 danger tiers (from Tier 1 light scouts to Tier 3 heavy tanks, MLRS, and helicopters) — zero vanilla town record edits for Genesis/UWE/Reactive World compatibility. Approaching a derelict displays an in-game [b]Abandoned Relic[/b] HUD prompt with repair & claim instructions; repair with Skeleton Repair Kits and press your seat key ([b]G[/b]) to claim it!
-[*] [b]54 Self-Contained 2K Faction & Relic Liveries (7 Themes)[/b]: Custom weathered paint and insignia for United Cities (ochre & sunburst), Skeleton Legion (dark steel & cyan chevron), Reavers/Bandits (red-oxide & scrap patchwork), Tech Hunters (slate expedition & compass), Rebel Swordsmen (overpainted captured desert hulls), Anti-Slavers (metallic steel armor & broken-chain emblem), and heavily rusted Old Empire Relics that automatically restore to factory paint once claimed and repaired to >= 95% (toggleable via [code][Skins] Enabled=1[/code]).
+[*] [b]Торговцы и охотники:[/b] Гильдия торговцев, Работорговцы, Охотники на каннибалов, Наёмники и Охотники за технологиями (грузовики, джипы, медтранспортёры, лёгкая броня, вертолёты).
+[*] [b]Союзные Города:[/b] патрули и Элитные охотники с БМП, Классическими танками, ЗРК и вертолётами (без современных ОБТ).
+[*] [b]Налётчики и повстанцы:[/b] Разорители, Антирабовладельцы, Повстанцы-мечники, Бандиты-скелеты/шкуродёры, Скелеты Затопленных земель и Венге.
+[*] [b]Пепельные Земли — Легион Скелетов:[/b] [b]ЕДИНСТВЕННАЯ[/b] фракция с современными [b]ОБТ[/b] и [b]Ударными вертолётами[/b]! [i](Святая Нация, Шеки, Ульи, Кочевники и Болотники без техники; РСЗО/ОТРК только у игрока и в руинах.)[/i]
+[*] [b]11 руин и 54 2K-скина (7 тем):[/b] Купите карту [i]Old Empire Vehicle Cache Map[/i], найдите реликт, почините ремкомплектами скелетов ([b]>= 95%[/b]) и нажмите [b]G[/b] — машина перейдёт к вам и восстановит заводской окрас! Темы: UC, Легион, Tech Hunters, Разорители, [b]Антирабовладельцы (холодная сталь)[/b], Повстанцы и ржавые Реликты.
 [/list]
 
 [hr][/hr]
-[h2]☕ Support Development[/h2]
-Enjoying armored warfare across Kenshi? Support new vehicles, faction liveries, and native engine development on Boosty:
-[url=https://boosty.to/pedropistoletto/donate][b]>> Donate on Boosty (boosty.to/pedropistoletto/donate) <<[/b][/url]
+[h1]🇨🇳 简体中文 — NPC Factions & Ruin Relics（势力装甲与遗迹）[/h1]
+[b]可选世界扩展：14 势力 45 支装甲/直升机部队、54 款 2K 涂装（7 主题）与 11 处动态遗迹残骸！[/b] 零原版城镇改动，兼容 Genesis/UWE/Reactive World，无需导入。
+[list]
+[*] [b]商队/猎人/佣兵：[/b] 商人行会、奴隶贩子、食人魔猎手、雇佣兵与科技猎人（卡车、机枪吉普、医疗车、轻甲与通用直升机）。
+[*] [b]联合城/劫掠者/反抗军：[/b] 联合城配备步战车、经典坦克、防空车与通用直升机；掠夺者、反奴隶主、反抗军与骨人/剥皮土匪配备轻中型载具。
+[*] [b]灰烬之地 — 骨人军团：[/b] [b]唯一[/b]装备现代[b]主战坦克[/b]与[b]武装直升机[/b]的 NPC！（圣国、沙克、蜂巢与游牧民保持无载具。）
+[*] [b]11 处遗迹与 7 套 2K 涂装：[/b] 购买 [i]Old Empire Vehicle Cache Map[/i] 寻找遗迹载具，用骨人修理包修至 [b]>= 95%[/b] 按 [b]G[/b] 认领并恢复原厂漆！含全新[b]反奴隶主冷钢涂装[/b]。
+[/list]
+[b]Load Order / Порядок / 加载顺序:[/b] [b]KMV Core.mod[/b] → [b]Military Vehicles.mod[/b] → [b]Military Vehicles - NPC Factions.mod[/b]
+
+[hr][/hr]
+[h2]🔗 KMV Series & Links / Паки и ссылки / 系列与链接[/h2]
+[list]
+[*] [b]Required Mods:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363]KMV Core[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673]Military Vehicles (16 Player Units)[/url]
+[*] [b]GitHub (Mirror, Docs & Bugs):[/b] [url=https://github.com/Arturito-Romana/kenshi-military-vehicles]github.com/Arturito-Romana/kenshi-military-vehicles[/url]
+[*] [b]RE_Kenshi:[/b] [url=https://www.nexusmods.com/kenshi/mods/847]Nexus #847[/url] | [url=https://github.com/BFrizzleFoShizzle/RE_Kenshi]GitHub[/url]
+[*] [b]Boosty (Support / Поддержать):[/b] [url=https://boosty.to/pedropistoletto/donate]boosty.to/pedropistoletto/donate[/url]
+[/list]
+[i][b]P.S. [EN]:[/b] First mod — please don't judge harshly! If you hit bugs, don't rush a bad review; message me here or on GitHub and I'll fix it.[/i]
+[i][b]P.S. [RU]:[/b] Не судите строго, первый мой мод! Если будут ошибки — не спешите оставлять плохой отзыв, напишите мне здесь или на GitHub, я всё исправлю.[/i]
+[i][b]P.S. [中文]:[/b] 这是我的第一个模组，请多包涵！遇 Bug 请别急着差评，留言或去 GitHub 告诉我，我会尽快修复。[/i]
 ```
 
 ---
@@ -182,7 +212,7 @@ Upload in **exact dependency order** using Kenshi's mod uploader (`kenshi_x64.ex
 1. **`KMV Core`** (`release/workshop/mods/KMV Core/`)
    - Cover image: `release/workshop/covers/cover_kmv_core.jpg` (< 1 MB)
    - Required Items: *None* (note `RE_Kenshi` in description)
-   - Note the published Workshop ID.
+   - Published Steam Workshop ID: **`3856917363`** (https://steamcommunity.com/sharedfiles/filedetails/?id=3856917363)
 2. **`Military Vehicles`** (`release/workshop/mods/Military Vehicles/`)
    - Cover image: `release/workshop/covers/cover_military_vehicles.jpg` (< 1 MB)
    - Gallery images (`release/workshop/gallery/military_vehicles/`, all 1920×1080 < 1 MB):
@@ -192,7 +222,7 @@ Upload in **exact dependency order** using Kenshi's mod uploader (`kenshi_x64.ex
      - `04_artillery_ballistic.jpg` (animated hydraulic SRBM & 24×122 mm MLRS dusk strike)
      - `05_logistics_medic_keys.jpg` (12× Medical Carrier, logistics trucks, medevac heli, real 3D inventory Key & Ammo icons)
    - Required Items: Link **`KMV Core`**
-   - Note the published Workshop ID.
+   - Published Steam Workshop ID: **`3856921673`** (https://steamcommunity.com/sharedfiles/filedetails/?id=3856921673)
 3. **`Military Vehicles - NPC Factions`** (`release/workshop/mods/Military Vehicles - NPC Factions/`)
    - Cover image: `release/workshop/covers/cover_npc_factions.jpg` (< 1 MB)
    - Gallery images (`release/workshop/gallery/npc_factions/`, all 1920×1080 < 1 MB):
@@ -201,6 +231,7 @@ Upload in **exact dependency order** using Kenshi's mod uploader (`kenshi_x64.ex
      - `03_ruin_relics_restoration.jpg` (split-screen before/after: corroded Ruin Relic → repaired >= 95% & claimed factory paint restoration)
      - `04_great_desert_warfare.jpg` (living-world United Cities convoy clash vs Anti-Slavers & Reavers)
    - Required Items: Link **`KMV Core`** AND **`Military Vehicles`**
+   - Published Steam Workshop ID: **`3856925390`** (https://steamcommunity.com/sharedfiles/filedetails/?id=3856925390)
 4. **`KMV - Modern Armory`** (`release/workshop/mods/KMV - Modern Armory/`)
    - Cover image: `release/workshop/covers/cover_modern_armory.jpg` (< 1 MB)
    - Required Items: Link **`KMV Core`** ONLY (do **not** require `Military Vehicles`)
